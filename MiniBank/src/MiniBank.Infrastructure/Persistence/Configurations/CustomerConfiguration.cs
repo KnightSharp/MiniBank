@@ -1,4 +1,5 @@
 using MiniBank.Domain.Entities;
+using MiniBank.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -29,5 +30,10 @@ public sealed class CustomerConfiguration : IEntityTypeConfiguration<Customer>
 
         builder.Property(customer => customer.DateOfBirth).HasColumnType("date");
         builder.Property(customer => customer.CreatedAt).HasColumnType("datetime2");
+
+        builder.HasOne<ApplicationUser>()
+            .WithMany()
+            .HasForeignKey(customer => customer.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

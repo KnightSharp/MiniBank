@@ -1,12 +1,14 @@
 using System.Reflection;
 using MiniBank.Application.Abstractions.Persistence;
 using MiniBank.Domain.Entities;
+using MiniBank.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace MiniBank.Infrastructure.Persistence;
 
 public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-    : DbContext(options), IUnitOfWork
+    : IdentityDbContext<ApplicationUser>(options), IUnitOfWork
 {
     public DbSet<Account> Accounts => Set<Account>();
     public DbSet<Customer> Customers => Set<Customer>();
