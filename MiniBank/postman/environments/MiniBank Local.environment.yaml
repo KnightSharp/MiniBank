@@ -1,0 +1,16 @@
+name: MiniBank Local
+values:
+  - key: base_url
+    value: 'http://localhost:5283'
+    enabled: true
+  - key: email
+    value: test@example.com
+    enabled: true
+  - key: password
+    value: ''
+    type: secret
+    enabled: true
+  - key: access_token
+    value: ''
+    type: secret
+    enabled: true

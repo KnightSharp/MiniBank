@@ -1,0 +1,7 @@
+$kind: collection
+name: MiniBank API
+description: API MiniBank (ASP.NET, JWT Bearer). Lancez d'abord Login pour remplir access_token.
+auth:
+  type: bearer
+  credentials:
+    token: '{{access_token}}'
