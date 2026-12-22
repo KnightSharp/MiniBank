@@ -1,3 +1,4 @@
+using MiniBank.Api.Infrastructure;
 using MiniBank.Api.Services;
 using MiniBank.Application.Abstractions.Services;
 using MiniBank.Application.Features.Accounts;
@@ -34,8 +35,12 @@ builder.Services.AddScoped<DeactivateBeneficiaryHandler>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

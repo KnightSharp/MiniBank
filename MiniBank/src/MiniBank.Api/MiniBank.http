@@ -4,3 +4,7 @@ GET {{MiniBank_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+  
+ 
+  
